@@ -1,0 +1,66 @@
+# =============================================================================
+#  .gitignore — score-emotion-player
+#
+#  This repo is PUBLIC and deliberately excludes (a) large third-party sample
+#  libraries (downloaded via scripts/setup_assets.sh, see NOTICE.md) and
+#  (b) every copyrighted / non-redistributable musical file encountered while
+#  building the project. Staging is done by EXPLICIT path (never `git add .`),
+#  and this file is the safety net. See NOTICE.md for the full licensing ledger.
+# =============================================================================
+
+# --- Python / env junk ---
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+ddsp310/
+*.egg-info/
+
+# --- Rendered output (curated PUBLIC-DOMAIN demos live in examples/ instead) ---
+out/
+
+# --- Large third-party sample libraries & binary audio assets (NOT redistributed) ---
+*.sf2
+*.sfz
+*.ts
+*.wav
+*.flac
+*.zip
+*.bin
+
+# --- Scraped / cached web pages & cookies (provenance junk) ---
+*.html
+*cookies*
+*_tbl.html
+
+# =============================================================================
+#  Copyrighted / non-redistributable musical material (EXCLUDED — see NOTICE.md
+#  "Materials deliberately excluded"). Listed by name so the exclusion is auditable.
+# =============================================================================
+
+# 五月天 / Mayday medley arrangement — explicit © (BEN, Chen-Yu YU 2021-2023)
+samples/karlowicz/
+
+# Jay Chou 周杰倫《幸福》— copyrighted song
+samples/jaychou_xingfu.pdf
+samples/xingfu_preview-1.png
+samples/*xingfu*
+
+# flutetunes melodies — free for personal/educational use only, no redistribution
+samples/ft_campanella.mid
+samples/scheherazade_theme.mid
+
+# Third-party MuseScore arrangement (Rimsky-Korsakov Scheherazade) — uploader-copyrighted
+samples/scheherazade_score/
+samples/scheherazade_orch*.mid
+
+# Pollen "La Campanella" MIDI — carried PRS/MCPS rights
+samples/paganini_campanella.mid
+
+# Liszt La Campanella — scanned anthology PDF + all derived page crops/renders
+samples/campanella_liszt.pdf
+samples/campanella_*
+samples/lacamp_*
+samples/boundary_*
+samples/tail_*

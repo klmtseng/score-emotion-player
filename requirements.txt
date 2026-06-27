@@ -1,0 +1,19 @@
+# Installed to user site (--user --break-system-packages); no venv because
+# python3-venv/ensurepip is absent and needs sudo. See PROGRESS.md.
+music21          # MusicXML parsing + score-marking extraction, test-score generation
+mido             # MIDI file I/O
+partitura        # symbolic music utilities (alt MusicXML/MIDI I/O)
+oemer            # OMR engine: image -> MusicXML (pulls onnxruntime models on first run)
+onnxruntime      # oemer inference backend (works on this no-AVX2 CPU)
+pdf2image        # PDF -> PIL images (also: poppler pdftoppm CLI is present)
+pillow           # image preprocessing for scanned scores
+numpy            # audio buffers + performance stats
+pyyaml           # emotion presets
+
+# Synthesis: pyFluidSynth driving pygame's bundled libfluidsynth.so (see src/synth.py).
+# No system fluidsynth / sudo required.
+pyfluidsynth
+
+# --- Optional: building paper/report.pdf (no LaTeX needed) ---
+# markdown        # report.md -> HTML
+# weasyprint      # HTML+CSS -> paper/report.pdf  (python3 paper/build_pdf.py)

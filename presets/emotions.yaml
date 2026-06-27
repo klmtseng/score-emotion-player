@@ -1,0 +1,56 @@
+# Named emotion presets.
+#
+# Each preset places the emotion on Russell's Valence-Arousal plane (both in
+# [-1, 1]) and may add curated overrides for nuances that a pure V-A derivation
+# cannot separate (the classic example: "solemn" and "sad" share low arousal but
+# differ in loudness and steadiness). Raw `--valence/--arousal` input uses the
+# pure derivation in emotion.py with no overrides.
+#
+# Coordinates and the qualitative directions follow Bresin & Friberg, "Emotion
+# rendering in music: Range and characteristic values of seven musical variables"
+# (Cortex, 2011) and the KTH rule system overview (Friberg, Bresin, Sundberg 2006).
+
+neutral:
+  valence: 0.0
+  arousal: 0.0
+
+happy:
+  valence: 0.8
+  arousal: 0.6
+  # fast, fairly loud, light/airy staccato, bright sharp attacks
+
+sad:
+  valence: -0.7
+  arousal: -0.6
+  # slow, soft, very legato, large rubato + strong final ritardando
+
+tender:
+  valence: 0.5
+  arousal: -0.45
+  # slow-moderate, soft, legato, gentle attacks
+  overrides:
+    timing_noise_sd: 0.006
+
+calm:        # peaceful
+  valence: 0.4
+  arousal: -0.55
+  # slow-moderate, soft-moderate, legato, very even timing
+  overrides:
+    timing_noise_sd: 0.005
+
+tense:       # angry / scary
+  valence: -0.6
+  arousal: 0.8
+  # fast, very loud, marcato/short, sharp attacks, more timing irregularity
+  overrides:
+    accent_boost: 14
+    timing_noise_sd: 0.016
+
+solemn:
+  valence: -0.1
+  arousal: -0.25
+  # slow, steady, moderately loud, legato, large rubato (dignified)
+  overrides:
+    dyn_offset: 6          # louder than its low arousal alone would give
+    timing_noise_sd: 0.005 # very steady
+    rubato_depth: 0.20

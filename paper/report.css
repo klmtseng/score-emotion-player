@@ -1,0 +1,152 @@
+/* arXiv-style two-column academic layout for WeasyPrint.
+   Header (title + authors + abstract) spans the full width; the body flows
+   in two columns. No external fonts — uses the system serif stack. */
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm 16mm;
+  @bottom-center {
+    content: counter(page);
+    font-family: serif;
+    font-size: 9pt;
+    color: #444;
+  }
+}
+
+html { font-size: 10pt; }
+
+body {
+  font-family: "Times New Roman", "Liberation Serif", Georgia, serif;
+  color: #111;
+  line-height: 1.34;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* ---- Full-width header ---- */
+.header { margin-bottom: 6pt; }
+
+.header h1 {
+  font-size: 19pt;
+  line-height: 1.18;
+  text-align: center;
+  font-weight: bold;
+  margin: 0 0 8pt 0;
+}
+
+.authors {
+  text-align: center;
+  font-size: 11pt;
+  margin: 0 0 2pt 0;
+}
+
+.affil {
+  text-align: center;
+  font-size: 9.5pt;
+  font-style: italic;
+  color: #333;
+  margin: 0 0 10pt 0;
+}
+
+/* Abstract box, full width */
+.abstract {
+  margin: 0 14mm 12pt 14mm;
+  padding: 9pt 12pt;
+  background: #f6f6f6;
+  border: 0.5pt solid #ccc;
+  font-size: 9.2pt;
+  line-height: 1.32;
+}
+.abstract .label {
+  font-variant: small-caps;
+  font-weight: bold;
+  letter-spacing: 0.5pt;
+  margin-right: 6pt;
+}
+
+.framing {
+  margin: 0 14mm 12pt 14mm;
+  font-size: 9pt;
+  color: #333;
+  border-left: 2pt solid #888;
+  padding-left: 9pt;
+  font-style: italic;
+}
+
+/* ---- Two-column body ---- */
+.body {
+  column-count: 2;
+  column-gap: 7mm;
+  column-fill: balance;
+}
+
+.body h2 {
+  font-size: 11pt;
+  font-variant: small-caps;
+  letter-spacing: 0.4pt;
+  border-bottom: 0.5pt solid #bbb;
+  padding-bottom: 1pt;
+  margin: 12pt 0 4pt 0;
+  break-after: avoid;
+}
+.body h3 {
+  font-size: 10pt;
+  font-style: italic;
+  margin: 8pt 0 2pt 0;
+  break-after: avoid;
+}
+
+.body h1 {   /* in case any stray H1 lands in body */
+  font-size: 12pt;
+  margin: 10pt 0 4pt 0;
+}
+
+p { margin: 0 0 6pt 0; }
+
+a { color: #003a8c; text-decoration: none; }
+
+code, pre {
+  font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-size: 7.6pt;
+}
+pre {
+  background: #f4f4f4;
+  border: 0.4pt solid #ddd;
+  padding: 5pt 6pt;
+  line-height: 1.2;
+  white-space: pre-wrap;
+  break-inside: avoid;
+  overflow-wrap: anywhere;
+}
+code { background: #f0f0f0; padding: 0 2px; }
+pre code { background: none; padding: 0; }
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 8pt;
+  margin: 4pt 0 8pt 0;
+  break-inside: avoid;
+}
+th, td {
+  border: 0.4pt solid #bbb;
+  padding: 2.5pt 4pt;
+  text-align: left;
+}
+th { background: #eee; font-weight: bold; }
+
+blockquote {
+  margin: 6pt 0;
+  padding: 4pt 8pt;
+  background: #fafafa;
+  border-left: 2pt solid #999;
+  font-size: 9pt;
+  color: #333;
+  break-inside: avoid;
+}
+
+ol, ul { margin: 0 0 6pt 0; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+
+hr { border: none; border-top: 0.4pt solid #ccc; margin: 8pt 0; }
